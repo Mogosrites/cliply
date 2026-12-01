@@ -54,8 +54,9 @@ auch über OneDrive (Rechtsklick → **Teilen** → **Link kopieren**) oder eine
   Manche Virenscanner prüfen neue, unsignierte Programme zusätzlich – das ist normal.
 * **Smart App Control** (Windows 11, Windows-Sicherheit → App- & Browsersteuerung): Ist es eingeschaltet, lässt
   Windows unsignierte Programme nur durch, wenn Microsofts Cloud-Bewertung sie für sicher hält – das entscheidet
-  sich für jede neue Version neu und lässt sich nicht für einzelne Apps freischalten. Getestet: Cliply 1.0–1.2
-  liefen damit, 1.3.0 wurde blockiert („Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert“).
+  sich für jede neue Datei neu und lässt sich nicht für einzelne Apps freischalten. Erlebt: Cliply 1.0–1.2 liefen,
+  ein Zwischenstand von 1.3.0 wurde blockiert („Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert“), der
+  nächste Build lief wieder. Blockiert Windows ein Update, holt Cliply automatisch die bisherige Version zurück.
   Abhilfe: Smart App Control ausschalten (lässt sich mit aktuellem Windows 11 später wieder einschalten) oder eine
   signierte Cliply-Version (Code-Signing-Zertifikat bzw. Microsoft Trusted Signing; auch dann kann eine neue App
   anfangs noch blockiert werden, bis sie genug Verbreitung hat).
@@ -261,6 +262,11 @@ Getestet auf Surface Pro (Intel Core Ultra 5 236V, Intel Arc 130V, 2880 × 1920 
   „Erkennung testen“.
 * Datenschutz gemessen: 0 Netzwerkverbindungen während Aufnahme und Sprachbefehl, 0,3 KB Festplattenzugriff in 30 s
   Aufnahme; Puffer beim Pausieren leer (0,0 s), Clip nach dem Fortsetzen enthält nur die Zeit danach
+* Updates: echtes Update 1.3.0 → 1.3.1 aus der App (Signatur geprüft, Download, Setup, neue Version lief nach 8 s,
+  alte danach gelöscht, Autostart/Verknüpfung unverändert); Rückfall bei simuliert blockiertem Start (bisherige
+  Version zurück und gestartet, Hinweis in der App); mit eingeschaltetem Smart App Control lief das Update
+  1.2.0 → 1.3.0 durch; 9 von 9 Sicherheitstests (manipuliertes Manifest, fremder Schlüssel, veränderte Datei,
+  ältere Version, fehlende Version) bestanden
 * Fremde PCs: Clip-Ordner und Sprachmodell in Pfaden mit Umlauten und Sonderzeichen (z. B. Benutzername „Jürg ł“),
   keine Abhängigkeit von nachzuinstallierenden Laufzeiten (Visual C++ usw.), keine persönlichen Daten im Paket
 * Stream-Deck-Plugin gegen einen Stream-Deck-Simulator: Registrierung, Statusanzeige, Clip speichern, Pause,

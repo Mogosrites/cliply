@@ -158,6 +158,8 @@ public static class AppHost
         _ = Task.Run(async () =>
         {
             await Task.Delay(TimeSpan.FromSeconds(45));
+            // the setup that just installed this version is finished by now – remove downloaded setups
+            Cliply.Core.Updates.UpdateService.CleanupDownloads();
             while (!App.Current.IsExiting)
             {
                 var s = Settings.Current.Updates;

@@ -282,3 +282,9 @@ Nicht getestet: echte Stream-Deck-Hardware/-App, echte Stimme unter Spielgeräus
 | Installation über das Setup im Modus `/S /update`: alte Version → `Cliply.previous`, neue installieren, mit `--updated` starten, 12 s beobachten; bei Startverbot (Smart App Control) oder Sofort-Ende alte Version zurück und mit `--update-failed` starten | Ein Update darf nie ohne lauffähiges Cliply enden – besonders wichtig, weil unsignierte Versionen je nach Windows-Einstellung blockiert werden |
 | Autostart und Desktop-Verknüpfung behalten beim Update ihren Zustand | Vorher setzte ein Update sie nach Schalter, unabhängig von der Wahl der Person |
 | `CLIPLY_UPDATE_MANIFEST` (Umgebungsvariable) für einen Test mit lokalem Server | Updates vor dem Veröffentlichen testen; ungefährlich, weil die Signatur trotzdem geprüft wird |
+
+Getestet: Selbsttest `update` (lokaler Server, Testschlüssel) 9/9; echtes Update 1.3.0 → 1.3.1 über `CLIPLY_UPDATE_MANIFEST`
+mit dem echten Schlüssel (Fund → Download 291 MB → Setup → neue Version nach 8 s, Bestätigung nach 12 s, Sicherung
+gelöscht); Rückfall mit `/simulatefail` (Exitcode 2, bisherige Version zurück, Start mit `--update-failed`); Update
+1.2.0 → 1.3.0 mit eingeschaltetem Smart App Control (diesmal erlaubt). Gefunden und behoben: Das heruntergeladene
+Setup blieb liegen, weil die neue Version es löschen wollte, während es noch lief – jetzt räumt sie 45 s nach dem Start auf.

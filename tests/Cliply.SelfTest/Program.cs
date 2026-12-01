@@ -40,6 +40,23 @@ internal static class Program
                 case "streamdeck": StreamDeckTest(args[2]).GetAwaiter().GetResult(); break;
                 case "voicepath": VoicePathTest(); break;
                 case "update": UpdateTest().GetAwaiter().GetResult(); break;
+                case "githubcheck":
+                    {
+                        // The real release on GitHub: manifest signature (built-in key) and setup download incl. SHA-256,
+                        // as an installed 1.3.0 would do it – without installing anything.
+                        var svc = new Cliply.Core.Updates.UpdateService(new Version(1, 3, 0), downloadFolder: Path.Combine(_outDir, "downloads"));
+                        var sw = Stopwatch.StartNew();
+                        var m = svc.CheckAsync().GetAwaiter().GetResult();
+                        Console.WriteLine($"   check: {(m != null ? $"version {m.Version} offered, signature OK" : $"nothing offered – {svc.State} {svc.Error}")} ({sw.ElapsedMilliseconds} ms)");
+                        if (m != null)
+                        {
+                            sw.Restart();
+                            string path = svc.DownloadAsync(m).GetAwaiter().GetResult();
+                            Console.WriteLine($"   download: {new FileInfo(path).Length / 1024 / 1024} MB, size and SHA-256 verified ({sw.Elapsed.TotalSeconds:F0} s)");
+                            File.Delete(path);
+                        }
+                    }
+                    break;
                 case "serve":
                     {
                         // serve <dir> <seconds> <port>: serves the files of a folder on 127.0.0.1 (local update test)
