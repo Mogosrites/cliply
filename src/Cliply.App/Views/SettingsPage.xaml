@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Cliply.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Cliply.App.Infrastructure"
+    xmlns:c="using:Cliply.App.Controls"
+    xmlns:hk="using:Cliply.Core.Hotkeys"
+    xmlns:vm="using:Cliply.App.ViewModels">
+
+    <Grid Padding="32,20,0,0" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{infra:Tr Key=Set.Title}" Style="{StaticResource PageTitleStyle}" />
+
+        <Grid Grid.Row="1" ColumnSpacing="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ListView x:Name="Categories" SelectionMode="Single" SelectionChanged="OnCategoryChanged" Padding="0,0,0,24">
+                <ListViewItem Tag="general"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE713;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.General}" /></StackPanel></ListViewItem>
+                <ListViewItem Tag="triggers"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE945;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.Triggers}" /></StackPanel></ListViewItem>
+                <ListViewItem Tag="capture"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE714;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.Capture}" /></StackPanel></ListViewItem>
+                <ListViewItem Tag="audio"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE767;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.Audio}" /></StackPanel></ListViewItem>
+                <ListViewItem Tag="hotkeys"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE92E;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.Hotkeys}" /></StackPanel></ListViewItem>
+                <ListViewItem Tag="storage"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xEDA2;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.Storage}" /></StackPanel></ListViewItem>
+                <ListViewItem Tag="performance"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE9D9;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.Performance}" /></StackPanel></ListViewItem>
+                <ListViewItem Tag="about"><StackPanel Orientation="Horizontal" Spacing="12"><FontIcon Glyph="&#xE946;" FontSize="16" /><TextBlock Text="{infra:Tr Key=Set.About}" /></StackPanel></ListViewItem>
+            </ListView>
+
+            <ScrollViewer Grid.Column="1" x:Name="Scroller" Padding="0,0,32,0">
+                <Grid MaxWidth="900" HorizontalAlignment="Left" Padding="0,0,0,32">
+                    <!-- General -->
+                    <StackPanel x:Name="PanelGeneral" Spacing="6">
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Autostart}" Description="{infra:Tr Key=Set.AutostartDesc}" Glyph="&#xE7E8;">
+                            <ToggleSwitch IsOn="{x:Bind VM.Autostart, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.StartBackground}" Description="{infra:Tr Key=Set.StartBackgroundDesc}" Glyph="&#xE737;"
+                                        IsEnabled="{x:Bind VM.Autostart, Mode=OneWay}">
+                            <ToggleSwitch IsOn="{x:Bind VM.StartInBackground, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.MinimizeOnClose}" Description="{infra:Tr Key=Set.MinimizeOnCloseDesc}" Glyph="&#xE921;">
+                            <ToggleSwitch IsOn="{x:Bind VM.MinimizeToTray, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.RecordOnStartup}" Description="{infra:Tr Key=Set.RecordOnStartupDesc}" Glyph="&#xE7C8;">
+                            <ToggleSwitch IsOn="{x:Bind VM.RecordOnStartup, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.SaveSound}" Description="{infra:Tr Key=Set.SaveSoundDesc}" Glyph="&#xE995;">
+                            <ToggleSwitch IsOn="{x:Bind VM.PlaySaveSound, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.SaveNotification}" Description="{infra:Tr Key=Set.SaveNotificationDesc}" Glyph="&#xEA8F;">
+                            <ToggleSwitch IsOn="{x:Bind VM.ShowSaveNotification, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Language}" Description="{infra:Tr Key=Set.LanguageDesc}" Glyph="&#xF2B7;">
+                            <ComboBox ItemsSource="{x:Bind VM.LanguageOptions}" SelectedIndex="{x:Bind VM.LanguageIndex, Mode=TwoWay}" MinWidth="200" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Theme}" Description="{infra:Tr Key=Set.ThemeDesc}" Glyph="&#xE790;">
+                            <ComboBox ItemsSource="{x:Bind VM.ThemeOptions}" SelectedIndex="{x:Bind VM.ThemeIndex, Mode=TwoWay}" MinWidth="200" />
+                        </c:SettingsCard>
+                    </StackPanel>
+
+                    <!-- Capture -->
+                    <StackPanel x:Name="PanelCapture" Spacing="6" Visibility="Collapsed">
+                        <c:SettingsCard Header="{infra:Tr Key=Set.CaptureMode}" Description="{infra:Tr Key=Set.CaptureModeDesc}" Glyph="&#xE7F4;">
+                            <ComboBox ItemsSource="{x:Bind VM.CaptureModeOptions}" SelectedIndex="{x:Bind VM.CaptureModeIndex, Mode=TwoWay}" MinWidth="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Monitor}" Description="{infra:Tr Key=Set.MonitorDesc}" Glyph="&#xE7F8;"
+                                        Visibility="{x:Bind VM.IsMonitorMode, Mode=OneWay}">
+                            <ComboBox ItemsSource="{x:Bind VM.MonitorOptions, Mode=OneWay}" SelectedIndex="{x:Bind VM.MonitorIndex, Mode=TwoWay}" MinWidth="300" MaxWidth="380" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Window}" Description="{infra:Tr Key=Set.WindowDesc}" Glyph="&#xE737;"
+                                        Visibility="{x:Bind VM.IsWindowMode, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ComboBox ItemsSource="{x:Bind VM.WindowOptions, Mode=OneWay}" SelectedIndex="{x:Bind VM.WindowIndex, Mode=TwoWay}" Width="320" />
+                                <Button Click="OnRefreshWindows" ToolTipService.ToolTip="{infra:Tr Key=Set.RefreshWindows}"><FontIcon Glyph="&#xE72C;" FontSize="14" /></Button>
+                            </StackPanel>
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Resolution}" Description="{infra:Tr Key=Set.ResolutionDesc}" Glyph="&#xE740;">
+                            <ComboBox ItemsSource="{x:Bind VM.ResolutionOptions}" SelectedIndex="{x:Bind VM.ResolutionIndex, Mode=TwoWay}" MinWidth="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Fps}" Description="{infra:Tr Key=Set.FpsDesc}" Glyph="&#xEC4A;">
+                            <ComboBox ItemsSource="{x:Bind VM.FpsOptions}" SelectedIndex="{x:Bind VM.FpsIndex, Mode=TwoWay}" MinWidth="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.ClipLength}" Description="{infra:Tr Key=Set.ClipLengthDesc}" Glyph="&#xE916;">
+                            <ComboBox ItemsSource="{x:Bind VM.ClipLengthOptions}" SelectedIndex="{x:Bind VM.ClipLengthIndex, Mode=TwoWay}" MinWidth="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Encoder}" Description="{infra:Tr Key=Set.EncoderDesc}" Glyph="&#xE950;">
+                            <ComboBox ItemsSource="{x:Bind VM.EncoderOptions, Mode=OneWay}" SelectedIndex="{x:Bind VM.EncoderIndex, Mode=TwoWay}" MinWidth="300" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Codec}" Description="{infra:Tr Key=Set.CodecDesc}" Glyph="&#xE8B7;">
+                            <ComboBox ItemsSource="{x:Bind VM.CodecOptions}" SelectedIndex="{x:Bind VM.CodecIndex, Mode=TwoWay}" MinWidth="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Quality}" Description="{infra:Tr Key=Set.QualityDesc}" Glyph="&#xE9E9;">
+                            <ComboBox ItemsSource="{x:Bind VM.QualityOptions}" SelectedIndex="{x:Bind VM.QualityIndex, Mode=TwoWay}" MinWidth="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Bitrate}" Description="{infra:Tr Key=Set.BitrateDesc}" Glyph="&#xE9D2;">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ComboBox ItemsSource="{x:Bind VM.BitrateModeOptions}" SelectedIndex="{x:Bind VM.BitrateModeIndex, Mode=TwoWay}" MinWidth="200" />
+                                <NumberBox Value="{x:Bind VM.CustomBitrate, Mode=TwoWay}" Minimum="2" Maximum="200" SmallChange="5" LargeChange="10"
+                                           SpinButtonPlacementMode="Inline" Width="140" Visibility="{x:Bind VM.IsCustomBitrate, Mode=OneWay}" />
+                            </StackPanel>
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Cursor}" Description="{infra:Tr Key=Set.CursorDesc}" Glyph="&#xE8B0;">
+                            <ToggleSwitch IsOn="{x:Bind VM.CaptureCursor, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Backend}" Description="{infra:Tr Key=Set.BackendDesc}" Glyph="&#xE7EF;">
+                            <ComboBox ItemsSource="{x:Bind VM.BackendOptions}" SelectedIndex="{x:Bind VM.BackendIndex, Mode=TwoWay}" MinWidth="280" />
+                        </c:SettingsCard>
+                    </StackPanel>
+
+                    <!-- Audio -->
+                    <StackPanel x:Name="PanelAudio" Spacing="6" Visibility="Collapsed">
+                        <c:SettingsCard Header="{infra:Tr Key=Set.SystemAudio}" Description="{infra:Tr Key=Set.SystemAudioDesc}" Glyph="&#xE7F5;">
+                            <ToggleSwitch IsOn="{x:Bind VM.SystemAudioEnabled, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.OutputDevice}" Glyph="&#xE7F3;">
+                            <ComboBox ItemsSource="{x:Bind VM.OutputOptions, Mode=OneWay}" SelectedIndex="{x:Bind VM.OutputIndex, Mode=TwoWay}" Width="320" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Volume}" Glyph="&#xE995;">
+                            <Slider Value="{x:Bind VM.SystemVolume, Mode=TwoWay}" Minimum="0" Maximum="200" StepFrequency="5" Width="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Microphone}" Description="{infra:Tr Key=Set.MicrophoneDesc}" Glyph="&#xE720;" Margin="0,12,0,0">
+                            <ToggleSwitch IsOn="{x:Bind VM.MicEnabled, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.InputDevice}" Glyph="&#xE1D6;">
+                            <ComboBox ItemsSource="{x:Bind VM.InputOptions, Mode=OneWay}" SelectedIndex="{x:Bind VM.InputIndex, Mode=TwoWay}" Width="320" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Volume}" Glyph="&#xE995;">
+                            <Slider Value="{x:Bind VM.MicVolume, Mode=TwoWay}" Minimum="0" Maximum="200" StepFrequency="5" Width="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.SeparateTracks}" Description="{infra:Tr Key=Set.SeparateTracksDesc}" Glyph="&#xE8F1;" Margin="0,12,0,0">
+                            <ToggleSwitch IsOn="{x:Bind VM.SeparateTracks, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                    </StackPanel>
+
+                    <!-- Hotkeys -->
+                    <StackPanel x:Name="PanelHotkeys" Spacing="6" Visibility="Collapsed">
+                        <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Message="{infra:Tr Key=Set.HotkeysDesc}" Margin="0,0,0,6" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.HotkeySave}" Description="{infra:Tr Key=Set.HotkeyHint}" Glyph="&#xE7C8;">
+                            <c:HotkeyBox x:Name="HkSave" Action="SaveClip" Gesture="{x:Bind VM.HotkeySave, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.HotkeyPause}" Glyph="&#xE769;">
+                            <c:HotkeyBox x:Name="HkPause" Action="TogglePause" Gesture="{x:Bind VM.HotkeyPause, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.HotkeyToggle}" Glyph="&#xE7E8;">
+                            <c:HotkeyBox x:Name="HkToggle" Action="ToggleRecording" Gesture="{x:Bind VM.HotkeyToggle, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.HotkeyLength}" Glyph="&#xE916;">
+                            <c:HotkeyBox x:Name="HkLength" Action="CycleClipLength" Gesture="{x:Bind VM.HotkeyLength, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.HotkeyVoice}" Glyph="&#xE720;">
+                            <c:HotkeyBox x:Name="HkVoice" Action="ToggleVoice" Gesture="{x:Bind VM.HotkeyVoice, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.StreamDeck}" Description="{infra:Tr Key=Set.StreamDeckDesc}" Glyph="&#xE7FC;" Margin="0,12,0,0" />
+                    </StackPanel>
+
+                    <!-- Triggers: key combination, voice commands, Stream Deck -->
+                    <StackPanel x:Name="PanelTriggers" Spacing="6" Visibility="Collapsed">
+                        <TextBlock Text="{infra:Tr Key=Set.TriggersIntro}" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,0,8" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.SaveShortcut}" Description="{infra:Tr Key=Set.SaveShortcutDesc}" Glyph="&#xE92E;">
+                            <c:HotkeyBox x:Name="HkSave2" Action="SaveClip" Gesture="{x:Bind VM.HotkeySave, Mode=TwoWay}" />
+                        </c:SettingsCard>
+
+                        <TextBlock Text="{infra:Tr Key=Set.Voice}" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,18,0,4" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Voice}" Description="{infra:Tr Key=Set.VoiceDesc}" Glyph="&#xE720;">
+                            <ToggleSwitch IsOn="{x:Bind VM.VoiceEnabled, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1" CornerRadius="8" Padding="16,14">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE8BD;" FontSize="20" Width="24" VerticalAlignment="Top" Margin="0,2,0,0" />
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Text="{infra:Tr Key=Set.VoicePhrases}" />
+                                        <TextBlock Text="{infra:Tr Key=Set.VoicePhrasesDesc}" Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                                <ItemsControl ItemsSource="{x:Bind VM.VoicePhrases}" Margin="40,4,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:VoicePhraseItem">
+                                            <Grid ColumnSpacing="12" Padding="12,6,6,6" Margin="0,0,0,6" CornerRadius="6" Background="{ThemeResource CliplyChipBrush}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <FontIcon Glyph="{x:Bind Glyph, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{x:Bind Text}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="2" Text="{x:Bind Status, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" MaxWidth="380" TextWrapping="Wrap" />
+                                                <Button Grid.Column="3" Style="{StaticResource SubtleButtonStyle}" Click="OnRemovePhrase" Tag="{x:Bind}" Padding="8,6">
+                                                    <FontIcon Glyph="&#xE74D;" FontSize="13" />
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Grid ColumnSpacing="8" Margin="40,0,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox PlaceholderText="{infra:Tr Key=Set.VoiceAddPlaceholder}" MaxLength="60"
+                                             Text="{x:Bind VM.NewPhrase, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnPhraseKeyDown" />
+                                    <Button Grid.Column="1" Style="{StaticResource AccentButtonStyle}" Click="OnAddPhrase">
+                                        <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE710;" FontSize="13" /><TextBlock Text="{infra:Tr Key=Set.VoiceAdd}" /></StackPanel>
+                                    </Button>
+                                </Grid>
+                                <TextBlock Text="{x:Bind VM.PhraseError, Mode=OneWay}" Margin="40,0,0,0" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="{x:Bind HasText(VM.PhraseError), Mode=OneWay}" />
+                            </StackPanel>
+                        </Border>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.VoiceMic}" Description="{infra:Tr Key=Set.VoiceMicDesc}" Glyph="&#xE1D6;">
+                            <ComboBox ItemsSource="{x:Bind VM.VoiceMicOptions, Mode=OneWay}" SelectedIndex="{x:Bind VM.VoiceMicIndex, Mode=TwoWay}" Width="300" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.VoiceSensitivity}" Description="{infra:Tr Key=Set.VoiceSensitivityDesc}" Glyph="&#xE9E9;">
+                            <ComboBox ItemsSource="{x:Bind VM.VoiceSensitivityOptions}" SelectedIndex="{x:Bind VM.VoiceSensitivityIndex, Mode=TwoWay}" MinWidth="160" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.HotkeyVoice}" Glyph="&#xE92E;">
+                            <c:HotkeyBox x:Name="HkVoice2" Action="ToggleVoice" Gesture="{x:Bind VM.HotkeyVoice, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.VoiceStatus}" Description="{x:Bind VM.VoiceDetailText, Mode=OneWay}" Glyph="&#xE9D9;">
+                            <StackPanel Width="240" Spacing="6">
+                                <TextBlock Text="{x:Bind VM.VoiceStatusText, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Right" />
+                                <ProgressBar Value="{x:Bind VM.VoiceLevel, Mode=OneWay}" Maximum="100" Height="4" />
+                                <Button Content="{x:Bind VM.VoiceTestButtonText, Mode=OneWay}" Click="OnVoiceTest" HorizontalAlignment="Right" />
+                            </StackPanel>
+                        </c:SettingsCard>
+
+                        <TextBlock Text="Stream Deck" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,18,0,4" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.StreamDeckPlugin}" Description="{infra:Tr Key=Set.StreamDeckPluginDesc}" Glyph="&#xE7FC;">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{infra:Tr Key=Set.StreamDeckShowFile}" Click="OnShowPluginFile" IsEnabled="{x:Bind VM.StreamDeckPluginAvailable}" />
+                                <Button Content="{infra:Tr Key=Set.StreamDeckInstall}" Style="{StaticResource AccentButtonStyle}" Click="OnInstallPlugin"
+                                        IsEnabled="{x:Bind VM.StreamDeckPluginAvailable}" />
+                            </StackPanel>
+                        </c:SettingsCard>
+                        <TextBlock Text="{x:Bind VM.StreamDeckHint}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap" Margin="16,0,0,0" Visibility="{x:Bind HasText(VM.StreamDeckHint)}" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.StreamDeck}" Description="{infra:Tr Key=Set.StreamDeckDesc}" Glyph="&#xE756;" />
+                    </StackPanel>
+
+                    <!-- Storage -->
+                    <StackPanel x:Name="PanelStorage" Spacing="6" Visibility="Collapsed">
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Folder}" Description="{x:Bind VM.ClipsFolderText, Mode=OneWay}" Glyph="&#xE838;">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{infra:Tr Key=Lib.OpenFolder}" Click="OnOpenFolder" />
+                                <Button Content="{infra:Tr Key=Set.Browse}" Click="OnBrowseFolder" Style="{StaticResource AccentButtonStyle}" />
+                            </StackPanel>
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Format}" Description="{infra:Tr Key=Set.FormatDesc}" Glyph="&#xE8A5;">
+                            <ComboBox ItemsSource="{x:Bind VM.FormatOptions}" SelectedIndex="{x:Bind VM.FormatIndex, Mode=TwoWay}" MinWidth="160" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Usage}" Description="{x:Bind VM.UsageText, Mode=OneWay}" Glyph="&#xEDA2;" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.MaxStorage}" Description="{infra:Tr Key=Set.MaxStorageDesc}" Glyph="&#xE9F9;">
+                            <NumberBox Value="{x:Bind VM.MaxStorageGb, Mode=TwoWay}" Minimum="1" Maximum="10000" SmallChange="5" LargeChange="50" SpinButtonPlacementMode="Inline" Width="160" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.AutoDelete}" Description="{infra:Tr Key=Set.AutoDeleteDesc}" Glyph="&#xE74D;">
+                            <ToggleSwitch IsOn="{x:Bind VM.AutoDelete, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.AutoDeleteDays}" Description="{infra:Tr Key=Set.AutoDeleteDaysDesc}" Glyph="&#xE787;">
+                            <NumberBox Value="{x:Bind VM.AutoDeleteDays, Mode=TwoWay}" Minimum="0" Maximum="3650" SmallChange="1" LargeChange="7" SpinButtonPlacementMode="Inline" Width="160" />
+                        </c:SettingsCard>
+                    </StackPanel>
+
+                    <!-- Performance -->
+                    <StackPanel x:Name="PanelPerformance" Spacing="6" Visibility="Collapsed">
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Quality}" Description="{infra:Tr Key=Set.QualityDesc}" Glyph="&#xE9E9;">
+                            <ComboBox ItemsSource="{x:Bind VM.QualityOptions}" SelectedIndex="{x:Bind VM.QualityIndex, Mode=TwoWay}" MinWidth="240" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.HardwareEncoding}" Description="{infra:Tr Key=Set.HardwareEncodingDesc}" Glyph="&#xE950;">
+                            <ToggleSwitch IsOn="{x:Bind VM.HardwareEncoding, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Priority}" Description="{infra:Tr Key=Set.PriorityDesc}" Glyph="&#xE945;">
+                            <ToggleSwitch IsOn="{x:Bind VM.HighPriority, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.BufferMemory}" Description="{x:Bind VM.BufferEstimateText, Mode=OneWay}" Glyph="&#xEEA1;">
+                            <ComboBox ItemsSource="{x:Bind VM.BufferMemoryOptions}" SelectedIndex="{x:Bind VM.BufferMemoryIndex, Mode=TwoWay}" MinWidth="160" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Live}" Description="{x:Bind VM.LiveSystem, Mode=OneWay}" Glyph="&#xE9D9;">
+                            <StackPanel Orientation="Horizontal" Spacing="18">
+                                <StackPanel><TextBlock Text="CPU" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><TextBlock Text="{x:Bind VM.LiveCpu, Mode=OneWay}" FontWeight="SemiBold" /></StackPanel>
+                                <StackPanel><TextBlock Text="RAM" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><TextBlock Text="{x:Bind VM.LiveRam, Mode=OneWay}" FontWeight="SemiBold" /></StackPanel>
+                                <StackPanel><TextBlock Text="GPU" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><TextBlock Text="{x:Bind VM.LiveGpu, Mode=OneWay}" FontWeight="SemiBold" /></StackPanel>
+                            </StackPanel>
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.EncoderTest}" Description="{infra:Tr Key=Set.EncoderTestDesc}" Glyph="&#xE9F5;">
+                            <Button Content="{infra:Tr Key=Set.RunTest}" Click="OnRunProbe" IsEnabled="{x:Bind VM.CanProbe, Mode=OneWay}" />
+                        </c:SettingsCard>
+                        <Border Style="{StaticResource CardStyle}" Padding="16,12" Visibility="{x:Bind HasText(VM.ProbeText), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind VM.ProbeText, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" FontSize="12" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        </Border>
+                    </StackPanel>
+
+                    <!-- About -->
+                    <StackPanel x:Name="PanelAbout" Spacing="6" Visibility="Collapsed">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <Image Source="ms-appx:///Assets/logo.png" Width="56" Height="56" />
+                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="Cliply" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    <TextBlock Text="{x:Bind VM.VersionText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.System}" Description="{x:Bind VM.SystemText}" Glyph="&#xE7F8;" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Logs}" Description="{x:Bind VM.LogFolder}" Glyph="&#xE9F9;">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{infra:Tr Key=Set.OpenLogs}" Click="OnOpenLogs" />
+                                <Button x:Name="CopyDiagButton" Content="{infra:Tr Key=Set.CopyDiagnostics}" Click="OnCopyDiagnostics" />
+                            </StackPanel>
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.StreamDeck}" Description="{infra:Tr Key=Set.StreamDeckDesc}" Glyph="&#xE7FC;" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Updates}" Description="{x:Bind VM.UpdateDetailText, Mode=OneWay}" Glyph="&#xE895;">
+                            <StackPanel Width="260" Spacing="8">
+                                <TextBlock Text="{x:Bind VM.UpdateStatusText, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Right" />
+                                <ProgressBar Value="{x:Bind VM.UpdateProgress, Mode=OneWay}" Maximum="100" Height="4" Visibility="{x:Bind VM.UpdateDownloading, Mode=OneWay}" />
+                                <Button Content="{x:Bind VM.UpdateButtonText, Mode=OneWay}" IsEnabled="{x:Bind VM.UpdateButtonEnabled, Mode=OneWay}"
+                                        Click="OnUpdateButton" HorizontalAlignment="Right" Style="{StaticResource AccentButtonStyle}" />
+                            </StackPanel>
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.UpdateAuto}" Description="{infra:Tr Key=Set.UpdateAutoDesc}" Glyph="&#xE823;">
+                            <ToggleSwitch IsOn="{x:Bind VM.UpdateAutoCheck, Mode=TwoWay}" />
+                        </c:SettingsCard>
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Privacy}" Description="{infra:Tr Key=Set.PrivacyDesc}" Glyph="&#xE72E;" />
+                        <c:SettingsCard Header="{infra:Tr Key=Set.Licenses}" Description="{infra:Tr Key=Set.LicensesDesc}" Glyph="&#xE8A5;">
+                            <Button Content="{infra:Tr Key=Set.ShowLicenses}" Click="OnShowLicenses" />
+                        </c:SettingsCard>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

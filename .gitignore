@@ -1,0 +1,17 @@
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+tmp/
+
+# Third-party binaries: too large for git – tools/fetch-third-party.ps1 downloads them
+third_party/ffmpeg-download/
+third_party/vosk-download/
+third_party/ffmpeg/bin/
+third_party/vosk-models/
+
+# The update signing key is kept outside the project – never publish a private key
+*.pem
+*.key
+*.pfx

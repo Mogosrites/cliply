@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Cliply.App</RootNamespace>
+    <AssemblyName>Cliply</AssemblyName>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\cliply.ico</ApplicationIcon>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <AssemblyTitle>Cliply</AssemblyTitle>
+    <Description>Cliply – Instant-Replay-Clipping für Windows</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="2.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cliply.Core\Cliply.Core.csproj" />
+  </ItemGroup>
+
+  <!-- dotnet publish does not copy the compiled XAML (*.xbf) and the app's PRI for unpackaged
+       WinUI apps; without them the window cannot be created. Copy them explicitly. -->
+  <Target Name="CliplyPublishXamlResources" AfterTargets="Publish">
+    <ItemGroup>
+      <_CliplyXamlFiles Include="$(OutDir)**\*.xbf" />
+      <_CliplyXamlFiles Include="$(OutDir)$(AssemblyName).pri" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_CliplyXamlFiles)" DestinationFiles="@(_CliplyXamlFiles->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Message Importance="high" Text="Cliply: copied @(_CliplyXamlFiles->Count()) XAML resource files to $(PublishDir)" />
+  </Target>
+
+  <ItemGroup>
+    <Content Include="..\..\assets\cliply.ico" Link="Assets\cliply.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\tray-*.ico" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\logo.png" Link="Assets\logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Offline speech models for voice commands (Vosk small models, Apache-2.0) -->
+    <!-- "None" instead of "Content": keeps the model files out of the PRI resource index (folder names like "am" look like language qualifiers) -->
+    <None Include="..\..\third_party\vosk-models\**\*" Link="voice-models\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- License texts of all bundled third-party components (needed when the app is passed on) -->
+    <None Include="..\..\third_party\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Cliply.App.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Cliply.App.Infrastructure"
+    xmlns:vm="using:Cliply.App.ViewModels"
+    NavigationCacheMode="Disabled">
+
+    <Page.Resources>
+        <Storyboard x:Name="PulseStoryboard" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="HeroDot" Storyboard.TargetProperty="Opacity" From="1" To="0.3" Duration="0:0:0.9">
+                <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="32,20,32,32" Spacing="16" MaxWidth="1240">
+            <TextBlock Text="{infra:Tr Key=Dash.Title}" Style="{StaticResource PageTitleStyle}" />
+
+            <InfoBar IsOpen="{x:Bind VM.ShowWelcome}" Severity="Informational" IsClosable="True"
+                     Title="{infra:Tr Key=Dash.WelcomeTitle}" Message="{x:Bind VM.WelcomeText}" Closed="OnWelcomeClosed" />
+
+            <!-- Hero: state, buffer, save button -->
+            <Grid Background="{ThemeResource CliplyHeroBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1" CornerRadius="16" Padding="28,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="10" MaxWidth="620" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Grid Width="16" Height="16" VerticalAlignment="Center">
+                            <Ellipse x:Name="HeroDot" Width="14" Height="14" />
+                        </Grid>
+                        <TextBlock Text="{x:Bind VM.StateText, Mode=OneWay}" FontSize="26" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock Text="{x:Bind VM.StateDescription, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" />
+                    <ProgressBar Value="{x:Bind VM.BufferPercent, Mode=OneWay}" Maximum="100" Height="6" CornerRadius="3" Margin="0,8,0,0" MinWidth="360" />
+                    <Grid>
+                        <TextBlock Text="{x:Bind VM.BufferText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{infra:Tr Key=Dash.Buffer}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" HorizontalAlignment="Right" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                        <Button Click="OnPauseClick" IsEnabled="{x:Bind VM.IsActive, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="{x:Bind VM.PauseGlyph, Mode=OneWay}" FontSize="14" />
+                                <TextBlock Text="{x:Bind VM.PauseText, Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Click="OnStartStopClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="{x:Bind VM.StartStopGlyph, Mode=OneWay}" FontSize="14" />
+                                <TextBlock Text="{x:Bind VM.StartStopText, Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Text="{x:Bind VM.SourceText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="10" Margin="24,0,0,0">
+                    <Button x:Name="SaveButton" Style="{StaticResource AccentButtonStyle}" Padding="30,16" CornerRadius="12"
+                            Click="OnSaveClick" IsEnabled="{x:Bind VM.IsActive, Mode=OneWay}" HorizontalAlignment="Stretch">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <FontIcon Glyph="&#xE7C8;" FontSize="18" />
+                            <TextBlock Text="{infra:Tr Key=Dash.SaveClip}" FontSize="17" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Button>
+                    <Border Style="{StaticResource ChipStyle}" HorizontalAlignment="Center">
+                        <TextBlock Text="{x:Bind VM.SaveHotkeyText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- Stat cards -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE916;" FontSize="14" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="{infra:Tr Key=Dash.ClipLength}" Style="{StaticResource CardTitleStyle}" />
+                        </StackPanel>
+                        <ComboBox ItemsSource="{x:Bind VM.ClipLengthOptions}" SelectedIndex="{x:Bind VM.ClipLengthIndex, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" FontSize="18" />
+                        <TextBlock Text="{infra:Tr Key=Set.ClipLengthDesc}" Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE7F4;" FontSize="14" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="{infra:Tr Key=Dash.Video}" Style="{StaticResource CardTitleStyle}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind VM.VideoValue, Mode=OneWay}" Style="{StaticResource StatValueStyle}" />
+                        <TextBlock Text="{x:Bind VM.VideoDetails, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ComboBox ItemsSource="{x:Bind VM.QualityOptions}" SelectedIndex="{x:Bind VM.QualityIndex, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" Margin="0,4,0,0" ToolTipService.ToolTip="{infra:Tr Key=Set.Quality}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE950;" FontSize="14" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="{infra:Tr Key=Dash.Encoder}" Style="{StaticResource CardTitleStyle}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind VM.EncoderValue, Mode=OneWay}" Style="{StaticResource StatValueStyle}" />
+                        <Border Style="{StaticResource ChipStyle}" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Bind VM.EncoderBadge, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xEDA2;" FontSize="14" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="{infra:Tr Key=Dash.Storage}" Style="{StaticResource CardTitleStyle}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind VM.StorageValue, Mode=OneWay}" Style="{StaticResource StatValueStyle}" />
+                        <ProgressBar Value="{x:Bind VM.StoragePercent, Mode=OneWay}" Maximum="100" Height="4" CornerRadius="2" />
+                        <TextBlock Text="{x:Bind VM.StorageDetails, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Performance + audio -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="14">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE9D9;" FontSize="14" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="{infra:Tr Key=Dash.Performance}" Style="{StaticResource CardTitleStyle}" />
+                            <TextBlock Text="(Cliply)" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                        <Grid ColumnSpacing="20" RowSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{infra:Tr Key=Dash.Cpu}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Text="{x:Bind VM.CpuText, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" />
+                                <ProgressBar Value="{x:Bind VM.CpuPercent, Mode=OneWay}" Maximum="100" Height="3" />
+                                <TextBlock Text="{x:Bind VM.CpuSystemText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Text="{infra:Tr Key=Dash.Ram}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Text="{x:Bind VM.RamText, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" />
+                                <ProgressBar Value="{x:Bind VM.RamValue, Mode=OneWay}" Maximum="100" Height="3" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4">
+                                <TextBlock Text="{infra:Tr Key=Dash.Gpu}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Text="{x:Bind VM.GpuText, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" />
+                                <ProgressBar Value="{x:Bind VM.GpuPercent, Mode=OneWay}" Maximum="100" Height="3" />
+                                <TextBlock Text="{x:Bind VM.GpuSystemText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" Spacing="4">
+                                <TextBlock Text="{infra:Tr Key=Dash.EncodeTime}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Text="{x:Bind VM.EncodeText, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" />
+                                <TextBlock Text="{infra:Tr Key=Dash.Dropped}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" Margin="0,4,0,0" />
+                                <TextBlock Text="{x:Bind VM.DroppedText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE767;" FontSize="14" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="{infra:Tr Key=Dash.Audio}" Style="{StaticResource CardTitleStyle}" />
+                        </StackPanel>
+                        <Grid ColumnSpacing="12" RowSpacing="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="12" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="12" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{infra:Tr Key=Dash.SystemAudio}" FontWeight="SemiBold" />
+                            <ToggleSwitch Grid.Column="1" Grid.RowSpan="2" IsOn="{x:Bind VM.SystemAudioEnabled, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="1" Text="{x:Bind VM.SystemDeviceText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                            <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Value="{x:Bind VM.SystemLevel, Mode=OneWay}" Maximum="100" Height="4" Margin="0,6,0,0" />
+                            <TextBlock Grid.Row="4" Text="{infra:Tr Key=Dash.Microphone}" FontWeight="SemiBold" />
+                            <ToggleSwitch Grid.Row="4" Grid.Column="1" Grid.RowSpan="2" IsOn="{x:Bind VM.MicEnabled, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="5" Text="{x:Bind VM.MicDeviceText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                            <ProgressBar Grid.Row="6" Grid.ColumnSpan="2" Value="{x:Bind VM.MicLevel, Mode=OneWay}" Maximum="100" Height="4" Margin="0,6,0,0" />
+                            <StackPanel Grid.Row="8" Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{infra:Tr Key=Dash.Voice}" FontWeight="SemiBold" />
+                                <HyperlinkButton Padding="2,0" Click="OnVoiceSettingsClick" VerticalAlignment="Center">
+                                    <FontIcon Glyph="&#xE713;" FontSize="12" />
+                                </HyperlinkButton>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Row="8" Grid.Column="1" Grid.RowSpan="2" IsOn="{x:Bind VM.VoiceEnabled, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="9" Text="{x:Bind VM.VoiceText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Recent clips -->
+            <Grid Margin="0,8,0,0">
+                <TextBlock Text="{infra:Tr Key=Dash.Recent}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <HyperlinkButton Content="{infra:Tr Key=Dash.ShowAll}" HorizontalAlignment="Right" Click="OnShowAllClick" />
+            </Grid>
+            <TextBlock Text="{x:Bind VM.NoClipsText, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}"
+                       Visibility="{x:Bind InvertVisibility(VM.HasRecentClips), Mode=OneWay}" />
+            <ItemsControl ItemsSource="{x:Bind VM.RecentClips}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="16" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ClipItem">
+                        <Button Padding="0" Background="Transparent" BorderThickness="0" Click="OnRecentClick" Tag="{x:Bind}"
+                                ToolTipService.ToolTip="{x:Bind Tooltip}">
+                            <StackPanel Width="236" Spacing="6">
+                                <Grid Height="133" CornerRadius="10" Background="{ThemeResource CliplyThumbPlaceholderBrush}">
+                                    <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill" />
+                                    <Border Background="{ThemeResource CliplyBadgeBrush}" CornerRadius="5" Padding="6,2"
+                                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8">
+                                        <TextBlock Text="{x:Bind DurationText}" Foreground="White" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    </Border>
+                                </Grid>
+                                <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{x:Bind MetaText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

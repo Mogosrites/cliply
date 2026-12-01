@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Cliply.SelfTest</RootNamespace>
+    <AssemblyName>Cliply.SelfTest</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Cliply.Core\Cliply.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Release helper (not shipped): creates the update signing key and signs the update manifest. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Cliply.ReleaseTool</RootNamespace>
+    <SelfContained>false</SelfContained>
+    <DefineConstants Condition="Exists('..\..\src\Cliply.Core\Updates\UpdateKey.cs')">$(DefineConstants);HAS_UPDATE_KEY</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Cliply.Core\Updates\UpdateManifest.cs" Link="UpdateManifest.cs" />
+    <Compile Include="..\..\src\Cliply.Core\Updates\UpdateKey.cs" Link="UpdateKey.cs" Condition="Exists('..\..\src\Cliply.Core\Updates\UpdateKey.cs')" />
+  </ItemGroup>
+
+</Project>

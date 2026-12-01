@@ -1,0 +1,41 @@
+Cliply – Hinweise zu Software von Dritten / Third-party notices
+================================================================
+
+Cliply enthält die folgenden Komponenten. Die vollständigen Lizenztexte liegen in diesem Ordner.
+Cliply includes the components listed below. The full license texts are in this folder.
+
+
+FFmpeg 9.1 (Build "gpl-shared" von BtbN)
+  Dateien:    avcodec-63.dll, avformat-63.dll, avutil-61.dll, swresample-7.dll, swscale-10.dll
+  Lizenz:     GNU General Public License Version 3 (enthält u. a. x264 und x265)
+              -> FFmpeg-LICENSE.txt
+  Quellcode:  https://ffmpeg.org/download.html (Version 9.1, Git-Tag n9.1)
+              Build-Skripte: https://github.com/BtbN/FFmpeg-Builds
+
+FFmpeg.AutoGen 9.0.1.1
+  © 2025 Ruslan Balanukhin (Rationale One) – MIT License -> FFmpeg.AutoGen-LICENSE.txt
+
+Vosk 0.3.38 (Offline-Spracherkennung)
+  © Alpha Cephei Inc. – Apache License 2.0 -> Apache-2.0.txt
+  Dateien:    libvosk.dll, Vosk.dll
+  Quellcode:  https://github.com/alphacep/vosk-api
+  Mitgeliefert mit Vosk: libstdc++-6.dll und libgcc_s_seh-1.dll (GCC-Laufzeit, GPL Version 3 mit
+  "GCC Runtime Library Exception", https://gcc.gnu.org) sowie libwinpthread-1.dll
+  (mingw-w64 winpthreads, https://www.mingw-w64.org)
+
+Vosk-Sprachmodelle vosk-model-small-en-us-0.15 und vosk-model-small-de-0.15
+  © 2020 Alpha Cephei Inc. – Apache License 2.0 -> Apache-2.0.txt
+  https://alphacephei.com/vosk/models
+
+.NET 10 (Laufzeitumgebung)
+  © .NET Foundation and Contributors – MIT License -> dotnet-LICENSE.txt, dotnet-THIRD-PARTY-NOTICES.txt
+
+Windows App SDK 2.7 (WinUI 3)
+  © Microsoft Corporation – Microsoft Software License Terms -> WindowsAppSDK-license.txt,
+  WindowsAppSDK-NOTICE.txt, WindowsAppSDK-Base-NOTICE.txt
+
+Vortice.Windows 3.8.3 (Direct3D 11 / DXGI)
+  © Amer Koleci and Contributors – MIT License -> MIT.txt
+
+SharpGen.Runtime 2.4.2
+  © SharpGenTools contributors – MIT License -> MIT.txt

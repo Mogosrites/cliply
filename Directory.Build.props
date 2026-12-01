@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <Version>1.3.0</Version>
+    <Company>Cliply</Company>
+    <Product>Cliply</Product>
+    <Copyright>© 2026 Cliply</Copyright>
+    <Deterministic>true</Deterministic>
+    <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416;CS8500</NoWarn>
+  </PropertyGroup>
+</Project>

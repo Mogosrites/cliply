@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Cliply.App.Views.PlayerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:infra="using:Cliply.App.Infrastructure">
+
+    <Grid Padding="24,16,24,24" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Click="OnBackClick" Style="{StaticResource SubtleButtonStyle}" VerticalAlignment="Center"
+                    ToolTipService.ToolTip="{infra:Tr Key=Player.Back}">
+                <FontIcon Glyph="&#xE72B;" FontSize="16" />
+            </Button>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" Style="{StaticResource SubtitleTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="MetaText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" CornerRadius="12" Background="Black">
+            <MediaPlayerElement x:Name="Player" AreTransportControlsEnabled="True" Stretch="Uniform" AutoPlay="True" />
+            <InfoBar x:Name="ErrorBar" IsOpen="False" Severity="Warning" IsClosable="False" VerticalAlignment="Center"
+                     HorizontalAlignment="Center" MaxWidth="560" Message="{infra:Tr Key=Player.PlaybackFailed}">
+                <InfoBar.ActionButton>
+                    <Button Content="{infra:Tr Key=Lib.OpenExternal}" Click="OnExternalClick" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button Click="OnRenameClick">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE8AC;" FontSize="14" /><TextBlock Text="{infra:Tr Key=Lib.Rename}" /></StackPanel>
+            </Button>
+            <Button Click="OnExplorerClick">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xEC50;" FontSize="14" /><TextBlock Text="{infra:Tr Key=Lib.ShowInExplorer}" /></StackPanel>
+            </Button>
+            <Button Click="OnExternalClick">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE8A7;" FontSize="14" /><TextBlock Text="{infra:Tr Key=Lib.OpenExternal}" /></StackPanel>
+            </Button>
+            <Button Click="OnDeleteClick">
+                <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE74D;" FontSize="14" /><TextBlock Text="{infra:Tr Key=Lib.Delete}" /></StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Page>

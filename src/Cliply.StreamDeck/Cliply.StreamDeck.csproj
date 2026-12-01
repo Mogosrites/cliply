@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Stream Deck plugin backend (started by the Elgato Stream Deck app). Small self-contained single file. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <SupportedOSPlatformVersion></SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion></TargetPlatformMinVersion>
+    <RootNamespace>Cliply.StreamDeck</RootNamespace>
+    <AssemblyName>Cliply.StreamDeck</AssemblyName>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>..\..\assets\cliply.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>
