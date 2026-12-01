@@ -46,7 +46,7 @@ internal static class UpdateApplier
 
         if (failure == null)
         {
-            Log("new version is running – update complete");
+            Log("new version is running - update complete");
             TryDeleteDirectory(backup);
             return 0;
         }
