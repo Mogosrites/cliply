@@ -1,2 +1,5 @@
 Neu in 1.3.1:
-• Update-Funktion verfeinert und mit einem echten Update von 1.3.0 getestet
+• Updates direkt in der App – signiert geprüft, mit automatischer Rückkehr zur alten Version, falls Windows die neue blockiert
+• „Erkennung testen“: Sprachbefehle mit der eigenen Stimme ausprobieren, ohne Clip
+• Mehr Privatsphäre: kein Gesprochenes im Protokoll, Pause leert den Puffer sofort, „Diagnose kopieren“ ohne Benutzernamen
+• Zuverlässigere Ein-Wort-Befehle wie „Fussball“
